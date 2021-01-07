@@ -1,0 +1,8 @@
+List:
+* talk to HTTP server
+** raw: <code>netcat <HOST_IP> <HOSTPORT></code>, then <code></code>
+** user-friendly: <code>curl <URL></code>
+* get domain name from IP: <code>nslookup <IP> </code>
+* get IP from domain name: <code>host <DOMAIN_NAME> (<DNS>)</code>
+* get DNS name from host: <code>host -t NS <DOMAIN_NAME></code>
+* trace route to <URL>: <code>traceroute <URL> </code>
