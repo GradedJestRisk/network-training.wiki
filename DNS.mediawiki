@@ -1,0 +1,18 @@
+= Fundamentals = 
+
+== Record==
+=== Types ===
+List:
+* NS: (Domain) Name server (DNS server)
+* A: v4 IP 
+* AAAA: v6 IP
+
+= Resolve manually =
+
+example.net should be resolved:
+* ask to software built-in [https://www.iana.org/domains/root/servers list] for a root zone NS name: <code>host -t NS -v .</code> gives <code>a.root-servers.net.</code>
+* ask to software for this root zone NS's IP: <code>host -v a.root-servers.net.</code> gives <code>198.41.0.4</code>
+* ask to this root zone NS for <code>net</code> for a TLD NS IP <code>host -a com. 198.41.0.4</com> gives <code>a.gtld-servers.net.</code> and <code>192.5.6.30</code>
+* ask to this <code>net</code> TLD NS for <code>example</code> IP: <code>host example.net. 192.5.6.30</code> gives <code>93.184.216.34</code>
+* connect to example IP using netcat: <code>printf "%s\r\n" "GET / HTTP/1.1" "Host: example.net" "" | nc 93.184.216.34 80</code>
+
