@@ -6,3 +6,48 @@ List:
 * get IP from domain name: <code>host <DOMAIN_NAME> (<DNS>)</code>
 * get DNS name from host: <code>host -t NS <DOMAIN_NAME></code>
 * trace route to <URL>: <code>traceroute <URL> </code>
+
+= Netcat =
+
+Get content (200)
+<pre>
+╰─$ printf "%s\r\n" "GET /blog/ HTTP/1.1" "Host: ut7.fr" "" | nc 94.23.20.149 80                                                130 ↵
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Length: 32670
+Content-Type: text/html
+Date: Thu, 07 Jan 2021 08:18:24 GMT
+Etag: "5faf8bc6-7f9e"
+Last-Modified: Sat, 14 Nov 2020 07:48:22 GMT
+Server: nginx/1.11.10
+
+<!doctype html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="/ut7">
+(..)
+
+</pre>
+
+Redirection (301)
+<pre>
+printf "%s\r\n" "GET /blog HTTP/1.1" "Host: ut7.fr" "" | nc 94.23.20.149 80
+HTTP/1.1 301 Moved Permanently
+Content-Length: 186
+Content-Type: text/html
+Date: Thu, 07 Jan 2021 08:16:18 GMT
+Location: /blog/
+Server: nginx/1.11.10
+
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body bgcolor="white">
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>nginx/1.11.10</center>
+</body>
+</html>
+
+</pre>
+
