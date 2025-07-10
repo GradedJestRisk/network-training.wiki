@@ -27,7 +27,7 @@ curl http://localhost:8081
 
 If you get `Squid did not receive any data for this request.`, some proxy may be intercepting your request
  
-Try disavling the proxy
+Try disabling the proxy
 ```shell
-curl http://localhost:8080/health --noproxy '*'
+curl http://localhost:8081/health --noproxy '*'
 ```
