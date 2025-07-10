@@ -14,7 +14,7 @@ Start a minimalist server
 ```shell
 cd /tmp
 mkdir test-webserver &&  test-webserver
-echo "foo" > index.html
+echo "fooooo" > index.html
 python3 -m http.server 8081
 ```
 
@@ -25,9 +25,13 @@ Try to reach it on your terminal
 curl http://localhost:8081
 ```
 
+You should get
+```
+fooooo
+```
 If you get `Squid did not receive any data for this request.`, some proxy may be intercepting your request
  
 Try disabling the proxy
 ```shell
-curl http://localhost:8081/health --noproxy '*'
+curl http://localhost:8081--noproxy '*'
 ```
